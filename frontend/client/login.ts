@@ -26,6 +26,7 @@ const signupForm = getEl<HTMLFormElement>("signupForm");
 const message = getEl<HTMLParagraphElement>("message");
 const authPrompt = getEl<HTMLSpanElement>("authPrompt");
 const formTitle = getEl<HTMLHeadingElement>("formTitle");
+const signupPassword = getEl<HTMLInputElement>("signupPassword");
 
 // ---------- Show a message (green = success, red = error) ----------
 function showMessage(text: string, isSuccess: boolean): void {
@@ -40,7 +41,7 @@ function showLogin(): void {
   loginTab.classList.add("hidden");
   signupTab.classList.remove("hidden");
   authPrompt.textContent = "Don't have an account?";
-  formTitle.textContent = "Sign in";
+  formTitle.textContent = "Sign In";
   message.textContent = "";
 }
 
@@ -50,12 +51,22 @@ function showSignup(): void {
   signupTab.classList.add("hidden");
   loginTab.classList.remove("hidden");
   authPrompt.textContent = "Already have an account?";
-  formTitle.textContent = "Create account";
+  formTitle.textContent = "Create Account";
   message.textContent = "";
 }
 
 loginTab.addEventListener("click", showLogin);
 signupTab.addEventListener("click", showSignup);
+
+getEl<HTMLButtonElement>("toggleSignupPassword").addEventListener("click", (event) => {
+  const button = event.currentTarget as HTMLButtonElement;
+  const showPassword = signupPassword.type === "password";
+  signupPassword.type = showPassword ? "text" : "password";
+  button.setAttribute("aria-label", showPassword ? "Hide password" : "Show password");
+  button.setAttribute("aria-pressed", String(showPassword));
+});
+
+showSignup();
 
 // ---------- Helper: send data to the server ----------
 async function postData(
@@ -77,10 +88,10 @@ signupForm.addEventListener("submit", async (event: SubmitEvent) => {
 
   const data: SignupBody = {
     name: getEl<HTMLInputElement>("signupName").value,
+    usn: getEl<HTMLInputElement>("signupUsn").value.trim().toUpperCase(),
     email: getEl<HTMLInputElement>("signupEmail").value,
-    dept: getEl<HTMLInputElement>("signupDept").value, // ← NEW
-    password: getEl<HTMLInputElement>("signupPassword").value,
-    
+    dept: getEl<HTMLSelectElement>("signupDept").value,
+    password: signupPassword.value,
   };
 
   try {

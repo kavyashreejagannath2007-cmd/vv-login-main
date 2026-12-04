@@ -7,11 +7,12 @@
 
 import express, { type Request, type Response } from "express";
 import mongoose from "mongoose";
-import User from "./models/User";
+import User, { type IUser } from "./models/User";
 import type {
   ApiResponse,
   DeleteAccountBody,
   LoginBody,
+  PublicUser,
   SignupBody,
   UpdateProfileBody,
 } from "../shared/types";
@@ -20,6 +21,28 @@ const app = express();
 const PORT = Number(process.env.PORT) || 3000;
 const FRONTEND_PORT = Number(process.env.FRONTEND_PORT) || 5173;
 const FRONTEND_ORIGIN = process.env.FRONTEND_ORIGIN || `http://localhost:${FRONTEND_PORT}`;
+
+function toPublicUser(user: IUser & { _id: { toString(): string } }): PublicUser {
+  return {
+    id: user._id.toString(),
+    name: user.name,
+    usn: user.usn || "",
+    email: user.email,
+    dept: user.dept,
+    dateOfBirth: user.dateOfBirth || "",
+    gender: user.gender || "",
+    bloodGroup: user.bloodGroup || "",
+    phone: user.phone || "",
+    address: user.address || "",
+    admissionYear: user.admissionYear || "",
+    quota: user.quota || "",
+    section: user.section || "",
+    proctor: user.proctor || "",
+    guardianName: user.guardianName || "",
+    guardianRelationship: user.guardianRelationship || "",
+    emergencyContact: user.emergencyContact || "",
+  };
+}
 
 app.use((req, res, next) => {
   const origin = req.get("Origin");
@@ -43,9 +66,9 @@ app.post(
   "/api/signup",
   async (req: Request<{}, ApiResponse, Partial<SignupBody>>, res: Response<ApiResponse>) => {
     try {
-      const { name, email, dept, password } = req.body;
+      const { name, usn, email, dept, password } = req.body;
 
-      if (!name || !email || !dept || !password) {
+      if (!name || !usn || !email || !dept || !password) {
         res.status(400).json({ message: "Please fill in all fields." });
         return;
       }
@@ -61,11 +84,11 @@ app.post(
       }
 
       const hashedPassword = await Bun.password.hash(password);
-      const user = await User.create({ name, email, dept, password: hashedPassword });
+      const user = await User.create({ name, usn, email, dept, password: hashedPassword });
 
       res.status(201).json({
         message: "Signup successful! You can now login.",
-        user: { id: user._id.toString(), name: user.name, email: user.email, dept: user.dept },
+        user: toPublicUser(user),
       });
     } catch (err) {
       console.error("Signup error:", err);
@@ -93,7 +116,7 @@ app.post(
 
       res.json({
         message: `Welcome back, ${user.name}!`,
-        user: { id: user._id.toString(), name: user.name, email: user.email, dept: user.dept },
+        user: toPublicUser(user),
       });
     } catch (err) {
       console.error("Login error:", err);
@@ -111,28 +134,79 @@ app.put(
     try {
       const { id } = req.params;
       const body = req.body ?? {};
-      const name = typeof body.name === "string" ? body.name.trim() : "";
-      const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
-      const dept = typeof body.dept === "string" ? body.dept.trim() : "";
 
       if (!mongoose.isValidObjectId(id)) {
         res.status(400).json({ message: "Invalid account ID." });
         return;
       }
-      if (!name || !email || !dept) {
-        res.status(400).json({ message: "Please fill in your name, email, and department." });
+      const currentUser = await User.findById(id);
+      if (!currentUser) {
+        res.status(404).json({ message: "Account not found." });
         return;
       }
 
-      const existingUser = await User.findOne({ email, _id: { $ne: id } });
-      if (existingUser) {
+      const fields: (keyof UpdateProfileBody)[] = [
+        "usn",
+        "dateOfBirth",
+        "gender",
+        "bloodGroup",
+        "phone",
+        "address",
+        "admissionYear",
+        "quota",
+        "section",
+        "proctor",
+        "guardianName",
+        "guardianRelationship",
+        "emergencyContact",
+      ];
+      if (fields.some((field) => body[field] !== undefined && typeof body[field] !== "string")) {
+        res.status(400).json({ message: "Profile details must be valid text values." });
+        return;
+      }
+
+      const name = typeof body.name === "string" ? body.name.trim() : "";
+      const usn = typeof body.usn === "string" ? body.usn.trim().toUpperCase() : currentUser.usn || "";
+      const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
+      const dept = typeof body.dept === "string" ? body.dept.trim() : "";
+      if (!name || !usn || !email || !dept) {
+        res.status(400).json({ message: "Please fill in your name, USN, email, and department." });
+        return;
+      }
+
+      const existingEmail = await User.findOne({ email, _id: { $ne: id } });
+      if (existingEmail) {
         res.status(409).json({ message: "This email is already in use." });
         return;
       }
+      const existingUsn = await User.findOne({ usn, _id: { $ne: id } });
+      if (existingUsn) {
+        res.status(409).json({ message: "This USN is already assigned to another account." });
+        return;
+      }
+
+      const profile = {
+        name,
+        usn,
+        email,
+        dept,
+        dateOfBirth: typeof body.dateOfBirth === "string" ? body.dateOfBirth.trim() : currentUser.dateOfBirth || "",
+        gender: typeof body.gender === "string" ? body.gender.trim() : currentUser.gender || "",
+        bloodGroup: typeof body.bloodGroup === "string" ? body.bloodGroup.trim() : currentUser.bloodGroup || "",
+        phone: typeof body.phone === "string" ? body.phone.trim() : currentUser.phone || "",
+        address: typeof body.address === "string" ? body.address.trim() : currentUser.address || "",
+        admissionYear: typeof body.admissionYear === "string" ? body.admissionYear.trim() : currentUser.admissionYear || "",
+        quota: typeof body.quota === "string" ? body.quota.trim() : currentUser.quota || "",
+        section: typeof body.section === "string" ? body.section.trim() : currentUser.section || "",
+        proctor: typeof body.proctor === "string" ? body.proctor.trim() : currentUser.proctor || "",
+        guardianName: typeof body.guardianName === "string" ? body.guardianName.trim() : currentUser.guardianName || "",
+        guardianRelationship: typeof body.guardianRelationship === "string" ? body.guardianRelationship.trim() : currentUser.guardianRelationship || "",
+        emergencyContact: typeof body.emergencyContact === "string" ? body.emergencyContact.trim() : currentUser.emergencyContact || "",
+      };
 
       const user = await User.findByIdAndUpdate(
         id,
-        { name, email, dept },
+        profile,
         { new: true, runValidators: true }
       );
       if (!user) {
@@ -142,7 +216,7 @@ app.put(
 
       res.json({
         message: "Profile updated successfully.",
-        user: { id: user._id.toString(), name: user.name, email: user.email, dept: user.dept },
+        user: toPublicUser(user),
       });
     } catch (err) {
       console.error("Profile update error:", err);

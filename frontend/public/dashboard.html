@@ -3,94 +3,222 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VV Login - Dashboard</title>
+  <meta name="theme-color" content="#100d18" />
+  <title>Student Dashboard - VVIET Portal</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body class="dashboard-page">
-  <header class="dashboard-header">
-    <div class="profile-menu">
-      <button
-        id="profileMenuBtn"
-        class="profile-icon"
-        type="button"
-        aria-label="Open profile menu"
-        aria-expanded="false"
-        aria-controls="profileMenu"
-      >
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <circle cx="12" cy="8" r="4"></circle>
-          <path d="M4 21a8 8 0 0 1 16 0"></path>
-        </svg>
-      </button>
-      <nav id="profileMenu" class="profile-menu-items hidden" aria-label="Profile actions">
-        <button id="editProfileBtn" class="menu-item menu-item-blue" type="button">
-          <svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12 20h9"></path>
-            <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"></path>
-          </svg>
-          <span>Edit Profile</span>
-        </button>
-        <button id="logoutBtn" class="menu-item" type="button">
-          <svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M10 17l5-5-5-5"></path>
-            <path d="M15 12H3"></path>
-            <path d="M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"></path>
-          </svg>
-          <span>Logout</span>
-        </button>
-        <button id="deleteBtn" class="menu-item menu-item-danger" type="button">
-          <svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M3 6h18"></path>
-            <path d="M8 6V4h8v2"></path>
-            <path d="m19 6-1 14H6L5 6"></path>
-            <path d="M10 11v5M14 11v5"></path>
-          </svg>
-          <span>Delete Account</span>
-        </button>
-      </nav>
+  <aside class="portal-sidebar" aria-label="Main sidebar">
+    <a class="portal-brand" href="#overview" aria-label="VVIET Portal home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="m3 9 9-5 9 5-9 5-9-5Z"></path><path d="M7 11v5c3 2.5 7 2.5 10 0v-5M21 9v6"></path></svg>
+      </span>
+      <span><strong>VVIET PORTAL</strong><small>Student Management System</small></span>
+    </a>
+    <nav class="portal-nav" aria-label="Student portal">
+      <button class="nav-link active" type="button" data-section="overview" aria-current="page"><span class="nav-icon">▦</span>Overview</button>
+      <button class="nav-link" type="button" data-section="profile"><span class="nav-icon">♙</span>My Profile</button>
+      <button class="nav-link" type="button" data-section="academics"><span class="nav-icon">◫</span>Academics</button>
+      <button class="nav-link" type="button" data-section="timetable"><span class="nav-icon">▦</span>Timetable</button>
+      <button class="nav-link" type="button" data-section="attendance"><span class="nav-icon">☑</span>Attendance</button>
+      <button class="nav-link" type="button" data-section="results"><span class="nav-icon">♙</span>Results</button>
+      <button class="nav-link" type="button" data-section="notifications"><span class="nav-icon">♧</span>Notifications<span class="nav-count">3</span></button>
+      <button class="nav-link" type="button" data-section="settings"><span class="nav-icon">⚙</span>Settings</button>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <span class="user-avatar" id="sidebarAvatar">S</span>
+        <span class="sidebar-user-copy"><strong id="sidebarName">Student</strong><small id="sidebarDept">Student</small></span>
+      </div>
+      <button id="logoutBtn" class="sidebar-logout" type="button" aria-label="Log out">↗</button>
     </div>
-  </header>
+  </aside>
 
-  <main class="card dashboard-card">
-    <header class="dashboard-title">
-      <p class="dashboard-kicker">VV ACCOUNT</p>
-      <h1>Dashboard</h1>
-      <p class="dashboard-subtitle">Your account, all in one place.</p>
-    </header>
-    <p class="welcome">Welcome back to <strong>VVIET</strong></p>
-    <section class="account-details" aria-label="Your account details">
-      <div class="account-detail">
-        <div>
-          <span>Email address</span>
-          <p id="userEmail"></p>
-        </div>
-        <div>
-          <span>Department</span>
-          <p id="userDept"></p>
+  <div class="portal-main">
+    <header class="portal-topbar">
+      <div class="breadcrumb"><span>Student Portal</span><span aria-hidden="true">/</span><strong id="currentSectionTitle">Overview</strong></div>
+      <div class="topbar-actions">
+        <span class="term-chip">2026–27 <span>•</span> Semester 5</span>
+        <button class="topbar-icon" type="button" data-go="notifications" aria-label="View notifications">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4"></path></svg>
+          <i aria-hidden="true"></i>
+        </button>
+        <div class="profile-menu">
+          <button id="profileMenuBtn" class="topbar-avatar" type="button" aria-label="Open account actions" aria-expanded="false" aria-controls="profileMenu"><span id="topbarAvatar">S</span></button>
+          <nav id="profileMenu" class="profile-menu-items hidden" aria-label="Profile actions">
+            <button id="editProfileBtn" class="menu-item menu-item-blue" type="button"><span>Edit account details</span></button>
+            <button id="logoutMenuBtn" class="menu-item" type="button"><span>Log out</span></button>
+            <button id="deleteBtn" class="menu-item menu-item-danger" type="button"><span>Delete account</span></button>
+          </nav>
         </div>
       </div>
-    </section>
-    <form id="editProfileForm" class="hidden">
-      <label for="profileName">Full Name</label>
-      <input id="profileName" type="text" autocomplete="name" required />
-      <label for="profileEmail">Email</label>
-      <input id="profileEmail" type="email" autocomplete="email" required />
-      <label for="profileDept">Department</label>
-      <input id="profileDept" type="text" required />
-      <button type="submit" class="btn btn-blue">Save Changes</button>
-      <button type="button" id="cancelEditBtn" class="btn btn-secondary">Cancel</button>
-      <p id="profileMessage" role="status"></p>
-    </form>
-    <form id="deleteForm" class="hidden">
-      <label for="deletePassword">Enter your password to confirm deletion</label>
-      <input id="deletePassword" type="password" autocomplete="current-password" required />
-      <button type="submit" class="btn btn-danger">Confirm Delete</button>
-      <button type="button" id="cancelDeleteBtn" class="btn btn-secondary">Cancel</button>
-      <p id="deleteMessage" role="status"></p>
-    </form>
-  </main>
+    </header>
 
-  <!-- The frontend server builds this from frontend/client/dashboard.ts -->
+    <main class="portal-content">
+      <div class="preview-notice" role="note"><span aria-hidden="true">ⓘ</span>Academic figures shown are preview data. Live attendance, timetable, and results require a college records connection.</div>
+
+      <section id="section-overview" class="portal-section active" aria-labelledby="overviewHeading">
+        <div class="page-heading">
+          <div><p class="eyebrow">YOUR CAMPUS AT A GLANCE</p><h1 id="overviewHeading">Good day, <span id="welcomeName">Student</span> <span aria-hidden="true">✦</span></h1><p class="page-description">Here’s your academic snapshot and what’s coming up.</p></div>
+          <span class="preview-badge">PREVIEW</span>
+        </div>
+        <article class="welcome-banner">
+          <div class="welcome-copy"><span class="welcome-overline">WELCOME TO YOUR STUDENT PORTAL</span><h2 id="bannerName">Student</h2><p><span id="bannerDept">Department not set</span><span class="banner-divider">•</span><span id="bannerUsn">USN not connected</span><span class="banner-divider">•</span><span>Semester 5</span></p></div>
+          <div class="welcome-emblem" aria-hidden="true"><span>✦</span><span>✧</span><span>✦</span></div>
+        </article>
+        <div class="kpi-grid" aria-label="Academic summary">
+          <article class="kpi-card"><div class="kpi-top"><span>Overall attendance</span><span class="kpi-icon purple">◷</span></div><strong>85<small>%</small></strong><p><span class="status-dot good"></span>On track · preview</p><div class="progress-track"><span style="width:85%"></span></div></article>
+          <article class="kpi-card"><div class="kpi-top"><span>CGPA / latest SGPA</span><span class="kpi-icon blue">✧</span></div><strong>8.42</strong><p>CGPA <span class="kpi-separator">·</span> Latest SGPA 8.6</p><div class="kpi-footnote">Preview academic record</div></article>
+          <article class="kpi-card"><div class="kpi-top"><span>Enrolled subjects</span><span class="kpi-icon green">▤</span></div><strong>6</strong><p>Semester 5 · preview</p><div class="kpi-footnote">Subject list below</div></article>
+          <article class="kpi-card"><div class="kpi-top"><span>Due soon</span><span class="kpi-icon amber">◷</span></div><strong>3<small> items</small></strong><p>2 assignments <span class="kpi-separator">·</span> 1 exam</p><div class="kpi-footnote">Next 7 days · preview</div></article>
+        </div>
+        <div class="overview-grid">
+          <article class="panel schedule-panel">
+            <div class="panel-heading"><div><p class="eyebrow">MONDAY, 7 DECEMBER</p><h2>Today’s schedule</h2></div><button class="text-button" type="button" data-go="timetable">Full timetable <span aria-hidden="true">→</span></button></div>
+            <div class="schedule-list">
+              <div class="schedule-item"><time>09:00<small>– 10:00</small></time><span class="schedule-mark violet"></span><div><strong>Artificial Intelligence</strong><small>21CS54 · Room C-204</small></div><span class="schedule-type">LECTURE</span></div>
+              <div class="schedule-item"><time>10:00<small>– 11:00</small></time><span class="schedule-mark blue"></span><div><strong>Database Management</strong><small>21CS53 · Room C-204</small></div><span class="schedule-type">LECTURE</span></div>
+              <div class="schedule-item"><time>11:30<small>– 13:30</small></time><span class="schedule-mark green"></span><div><strong>Machine Learning Lab</strong><small>21CSL57 · Lab 2 · Batch A</small></div><span class="schedule-type lab">LAB</span></div>
+            </div>
+            <p class="panel-footnote">Schedule preview · connect college records for your live timetable.</p>
+          </article>
+          <article class="panel announcements-panel">
+            <div class="panel-heading"><div><p class="eyebrow">STAY IN THE LOOP</p><h2>Recent announcements</h2></div><button class="text-button" type="button" data-go="notifications">See all <span aria-hidden="true">→</span></button></div>
+            <div class="announcement-list">
+              <button class="announcement-item" type="button" data-go="notifications"><span class="announcement-icon purple">✦</span><span><strong>End-semester exam registration</strong><small>Exam Cell · 04 Dec 2026</small></span><span class="announcement-arrow">→</span></button>
+              <button class="announcement-item" type="button" data-go="notifications"><span class="announcement-icon blue">◎</span><span><strong>Placement readiness workshop</strong><small>Training & Placement · 02 Dec 2026</small></span><span class="announcement-arrow">→</span></button>
+              <button class="announcement-item" type="button" data-go="notifications"><span class="announcement-icon amber">▤</span><span><strong>Library books due this month</strong><small>Central Library · 01 Dec 2026</small></span><span class="announcement-arrow">→</span></button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="section-profile" class="portal-section" aria-labelledby="profileHeading" hidden>
+        <div class="page-heading"><div><p class="eyebrow">YOUR RECORD</p><h1 id="profileHeading">My Profile</h1><p class="page-description">Your account details and student information.</p></div><span class="record-badge">ACCOUNT DETAILS</span></div>
+        <article class="profile-summary panel"><span class="profile-large-avatar" id="profileAvatar">S</span><div><h2 id="profileDisplayName">Student</h2><p id="profileDisplayDept">Department not set</p></div><span class="verified-pill"><span>●</span> Account active</span></article>
+        <div class="profile-grid">
+          <article class="panel details-panel"><div class="panel-heading"><div><p class="eyebrow">BASIC INFORMATION</p><h2>Personal details</h2></div><button class="section-edit-button" type="button" data-edit-group="basic">Edit</button></div><dl class="details-grid"><div><dt>Full name</dt><dd id="profileFullName">Not provided</dd></div><div><dt>Date of birth</dt><dd id="profileDateOfBirth">Not provided</dd></div><div><dt>Gender</dt><dd id="profileGender">Not provided</dd></div><div><dt>Blood group</dt><dd id="profileBloodGroup">Not provided</dd></div><div><dt>Contact number</dt><dd id="profilePhone">Not provided</dd></div><div><dt>Personal email</dt><dd id="profileEmailDisplay">Not provided</dd></div><div class="detail-wide"><dt>Residential address</dt><dd id="profileAddress">Not provided</dd></div></dl></article>
+          <article class="panel details-panel"><div class="panel-heading"><div><p class="eyebrow">INSTITUTIONAL RECORD</p><h2>Academic identity</h2></div><button class="section-edit-button" type="button" data-edit-group="academic">Edit</button></div><dl class="details-grid"><div><dt>USN</dt><dd id="profileUsnDisplay">Not connected</dd></div><div><dt>Admission year</dt><dd id="profileAdmissionYear">Not provided</dd></div><div><dt>Quota</dt><dd id="profileQuota">Not provided</dd></div><div><dt>Department</dt><dd id="profileDeptDisplay">Not provided</dd></div><div><dt>Section</dt><dd id="profileSection">Not provided</dd></div><div><dt>Proctor / mentor</dt><dd id="profileProctor">Not assigned</dd></div></dl></article>
+          <article class="panel details-panel guardian-panel"><div class="panel-heading"><div><p class="eyebrow">EMERGENCY CONTACT</p><h2>Guardian information</h2></div><button class="section-edit-button" type="button" data-edit-group="guardian">Edit</button></div><dl class="details-grid"><div><dt>Parent / guardian</dt><dd id="profileGuardianName">Not provided</dd></div><div><dt>Relationship</dt><dd id="profileGuardianRelationship">Not provided</dd></div><div><dt>Emergency contact</dt><dd id="profileEmergencyContact">Not provided</dd></div></dl></article>
+        </div>
+        <form id="editProfileForm" class="panel profile-edit-form hidden">
+          <div class="panel-heading"><div><p class="eyebrow">ACCOUNT SETTINGS</p><h2 id="profileEditTitle">Edit account details</h2></div></div>
+          <fieldset class="profile-edit-group" data-profile-group="basic" hidden disabled>
+            <legend>Basic information</legend>
+            <div class="form-grid">
+              <div><label for="profileName">Full name</label><input id="profileName" type="text" autocomplete="name" required /></div>
+              <div><label for="profileDateOfBirthInput">Date of birth</label><input id="profileDateOfBirthInput" type="date" /></div>
+              <div><label for="profileGenderInput">Gender</label><select id="profileGenderInput"><option value="">Select gender</option><option>Female</option><option>Male</option><option>Non-binary</option><option>Prefer not to say</option><option>Other</option></select></div>
+              <div><label for="profileBloodGroupInput">Blood group</label><select id="profileBloodGroupInput"><option value="">Select blood group</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></div>
+              <div><label for="profilePhoneInput">Contact number</label><input id="profilePhoneInput" type="tel" autocomplete="tel" /></div>
+              <div><label for="profileEmail">Email address</label><input id="profileEmail" type="email" autocomplete="email" required /></div>
+              <div class="form-wide"><label for="profileAddressInput">Residential address</label><textarea id="profileAddressInput" rows="3" autocomplete="street-address"></textarea></div>
+            </div>
+          </fieldset>
+          <fieldset class="profile-edit-group" data-profile-group="academic" hidden disabled>
+            <legend>Institutional record</legend>
+            <div class="form-grid">
+              <div><label for="profileUsn">USN</label><input id="profileUsn" type="text" autocomplete="off" required /></div>
+              <div><label for="profileAdmissionYearInput">Admission year</label><input id="profileAdmissionYearInput" type="number" min="1900" max="2100" /></div>
+              <div><label for="profileQuotaInput">Quota</label><select id="profileQuotaInput"><option value="">Select quota</option><option>CET</option><option>COMEDK</option><option>Management</option><option>Other</option></select></div>
+              <div><label for="profileDept">Department</label><input id="profileDept" type="text" required /></div>
+              <div><label for="profileSectionInput">Section</label><input id="profileSectionInput" type="text" /></div>
+              <div><label for="profileProctorInput">Proctor / mentor</label><input id="profileProctorInput" type="text" /></div>
+            </div>
+          </fieldset>
+          <fieldset class="profile-edit-group" data-profile-group="guardian" hidden disabled>
+            <legend>Emergency contact</legend>
+            <div class="form-grid">
+              <div><label for="profileGuardianNameInput">Parent / guardian name</label><input id="profileGuardianNameInput" type="text" autocomplete="off" /></div>
+              <div><label for="profileGuardianRelationshipInput">Relationship</label><select id="profileGuardianRelationshipInput"><option value="">Select relationship</option><option>Parent</option><option>Guardian</option><option>Sibling</option><option>Other</option></select></div>
+              <div><label for="profileEmergencyContactInput">Emergency contact</label><input id="profileEmergencyContactInput" type="tel" autocomplete="off" /></div>
+            </div>
+          </fieldset>
+          <div class="form-actions"><button type="submit" class="btn btn-blue">Save changes</button><button type="button" id="cancelEditBtn" class="btn btn-secondary">Cancel</button></div><p id="profileMessage" role="status"></p>
+        </form>
+        <form id="deleteForm" class="panel profile-edit-form hidden">
+          <div class="panel-heading"><div><p class="eyebrow">ACCOUNT SECURITY</p><h2>Delete account</h2></div></div>
+          <label for="deletePassword">Enter your password to confirm account deletion</label><input id="deletePassword" type="password" autocomplete="current-password" required />
+          <div class="form-actions"><button type="submit" class="btn btn-danger">Confirm deletion</button><button type="button" id="cancelDeleteBtn" class="btn btn-secondary">Cancel</button></div><p id="deleteMessage" role="status"></p>
+        </form>
+      </section>
+
+      <section id="section-academics" class="portal-section" aria-labelledby="academicsHeading" hidden>
+        <div class="page-heading"><div><p class="eyebrow">LEARNING & COURSEWORK</p><h1 id="academicsHeading">Academics</h1><p class="page-description">Your current semester subjects, faculty, and learning resources.</p></div><span class="preview-badge">PREVIEW</span></div>
+        <div class="section-stats"><article class="panel mini-stat"><span>Current semester</span><strong>5th</strong></article><article class="panel mini-stat"><span>Enrolled subjects</span><strong>6</strong></article><article class="panel mini-stat"><span>Total credits</span><strong>22</strong></article></div>
+        <article class="panel table-panel"><div class="panel-heading"><div><p class="eyebrow">2026–27 · SEMESTER 5</p><h2>Subjects & syllabus</h2></div><span class="record-badge">6 SUBJECTS</span></div>
+          <div class="table-scroll"><table><thead><tr><th>Subject</th><th>VTU code</th><th>Credits</th><th>Faculty</th><th>Resources</th></tr></thead><tbody>
+            <tr><td><strong>Artificial Intelligence</strong><small>Core subject</small></td><td>21CS54</td><td>4</td><td>Faculty not assigned</td><td><span class="resource-unavailable">Not uploaded</span></td></tr>
+            <tr><td><strong>Database Management Systems</strong><small>Core subject</small></td><td>21CS53</td><td>4</td><td>Faculty not assigned</td><td><span class="resource-unavailable">Not uploaded</span></td></tr>
+            <tr><td><strong>Software Engineering</strong><small>Core subject</small></td><td>21CS55</td><td>3</td><td>Faculty not assigned</td><td><span class="resource-unavailable">Not uploaded</span></td></tr>
+            <tr><td><strong>Computer Networks</strong><small>Core subject</small></td><td>21CS56</td><td>3</td><td>Faculty not assigned</td><td><span class="resource-unavailable">Not uploaded</span></td></tr>
+            <tr><td><strong>Machine Learning Lab</strong><small>Practical</small></td><td>21CSL57</td><td>2</td><td>Faculty not assigned</td><td><span class="resource-unavailable">Not uploaded</span></td></tr>
+            <tr><td><strong>Professional Communication</strong><small>Ability enhancement</small></td><td>21HSE58</td><td>2</td><td>Faculty not assigned</td><td><span class="resource-unavailable">Not uploaded</span></td></tr>
+          </tbody></table></div><p class="panel-footnote">Course examples are for layout preview. Please verify syllabus codes and credits with your department.</p>
+        </article>
+      </section>
+
+      <section id="section-timetable" class="portal-section" aria-labelledby="timetableHeading" hidden>
+        <div class="page-heading"><div><p class="eyebrow">YOUR WEEK, ORGANIZED</p><h1 id="timetableHeading">Class timetable</h1><p class="page-description">Weekly class plan · Monday to Saturday</p></div><span class="preview-badge">PREVIEW</span></div>
+        <article class="panel table-panel timetable-panel"><div class="panel-heading"><div><p class="eyebrow">SEMESTER 5</p><h2>Weekly schedule</h2></div><span class="record-badge">ROOMS & LAB BATCHES</span></div><div class="table-scroll">
+          <table class="timetable-table"><thead><tr><th>Time</th><th>Monday</th><th>Tuesday</th><th>Wednesday</th><th>Thursday</th><th>Friday</th><th>Saturday</th></tr></thead><tbody>
+            <tr><th>09:00–10:00</th><td><strong>Artificial Intelligence</strong><small>C-204 · Faculty TBA</small></td><td><strong>DBMS</strong><small>C-204 · Faculty TBA</small></td><td><strong>Computer Networks</strong><small>C-204 · Faculty TBA</small></td><td><strong>Software Engineering</strong><small>C-204 · Faculty TBA</small></td><td><strong>Artificial Intelligence</strong><small>C-204 · Faculty TBA</small></td><td><strong>Mentoring</strong><small>Department · TBA</small></td></tr>
+            <tr><th>10:00–11:00</th><td><strong>DBMS</strong><small>C-204 · Faculty TBA</small></td><td><strong>Software Engineering</strong><small>C-204 · Faculty TBA</small></td><td><strong>Artificial Intelligence</strong><small>C-204 · Faculty TBA</small></td><td><strong>DBMS</strong><small>C-204 · Faculty TBA</small></td><td><strong>Computer Networks</strong><small>C-204 · Faculty TBA</small></td><td><strong>Library / Study</strong><small>Library</small></td></tr>
+            <tr><th>11:30–13:30</th><td class="lab-cell"><strong>Machine Learning Lab</strong><small>Lab 2 · Batch A</small></td><td><strong>Professional Communication</strong><small>C-204 · Faculty TBA</small></td><td class="lab-cell"><strong>DBMS Lab</strong><small>Lab 1 · Batch A</small></td><td><strong>Computer Networks</strong><small>C-204 · Faculty TBA</small></td><td class="lab-cell"><strong>Machine Learning Lab</strong><small>Lab 2 · Batch B</small></td><td><strong>Project / Seminar</strong><small>Department · TBA</small></td></tr>
+            <tr><th>14:00–15:00</th><td><strong>Software Engineering</strong><small>C-204 · Faculty TBA</small></td><td class="lab-cell"><strong>DBMS Lab</strong><small>Lab 1 · Batch B</small></td><td><strong>Professional Communication</strong><small>C-204 · Faculty TBA</small></td><td class="lab-cell"><strong>Machine Learning Lab</strong><small>Lab 2 · Batch A</small></td><td><strong>DBMS</strong><small>C-204 · Faculty TBA</small></td><td><strong>—</strong><small>No scheduled class</small></td></tr>
+          </tbody></table></div><p class="panel-footnote">Timetable is sample content and does not reflect your official class schedule.</p>
+        </article>
+      </section>
+
+      <section id="section-attendance" class="portal-section" aria-labelledby="attendanceHeading" hidden>
+        <div class="page-heading"><div><p class="eyebrow">SHOWING UP MATTERS</p><h1 id="attendanceHeading">Attendance tracker</h1><p class="page-description">Track classes conducted, attended, and your current percentage.</p></div><span class="preview-badge">PREVIEW</span></div>
+        <article class="attendance-summary panel"><div><p class="eyebrow">OVERALL ATTENDANCE</p><strong>85<small>%</small></strong><p>Sample summary across 6 subjects</p></div><div class="attendance-meter"><div class="meter-ring"><span>85<small>%</small></span></div><div class="meter-legend"><span><i class="legend-dot present"></i>Attended</span><span><i class="legend-dot missed"></i>Missed</span></div></div></article>
+        <article class="panel table-panel"><div class="panel-heading"><div><p class="eyebrow">SUBJECT BREAKDOWN</p><h2>Attendance by subject</h2></div><span class="attendance-key"><i class="legend-dot warning"></i>Below 85% needs attention</span></div><div class="table-scroll"><table class="attendance-table"><thead><tr><th>Subject</th><th>Conducted</th><th>Attended</th><th>Attendance</th><th>Status</th></tr></thead><tbody>
+          <tr><td><strong>Artificial Intelligence</strong><small>21CS54</small></td><td>40</td><td>36</td><td><div class="attendance-cell"><span>90%</span><div class="progress-track"><span style="width:90%"></span></div></div></td><td><span class="status-pill status-good">On track</span></td></tr>
+          <tr><td><strong>Database Management Systems</strong><small>21CS53</small></td><td>42</td><td>35</td><td><div class="attendance-cell"><span>83%</span><div class="progress-track"><span style="width:83%"></span></div></div></td><td><span class="status-pill status-watch">Watch</span></td></tr>
+          <tr><td><strong>Software Engineering</strong><small>21CS55</small></td><td>38</td><td>34</td><td><div class="attendance-cell"><span>89%</span><div class="progress-track"><span style="width:89%"></span></div></div></td><td><span class="status-pill status-good">On track</span></td></tr>
+          <tr><td><strong>Computer Networks</strong><small>21CS56</small></td><td>40</td><td>31</td><td><div class="attendance-cell"><span>78%</span><div class="progress-track"><span style="width:78%"></span></div></div></td><td><span class="status-pill status-watch">Watch</span></td></tr>
+          <tr><td><strong>Machine Learning Lab</strong><small>21CSL57</small></td><td>20</td><td>18</td><td><div class="attendance-cell"><span>90%</span><div class="progress-track"><span style="width:90%"></span></div></div></td><td><span class="status-pill status-good">On track</span></td></tr>
+        </tbody></table></div><p class="panel-footnote">Preview only. Attendance requirements vary by institution; check current VTU and college rules for official thresholds.</p></article>
+      </section>
+
+      <section id="section-results" class="portal-section" aria-labelledby="resultsHeading" hidden>
+        <div class="page-heading"><div><p class="eyebrow">YOUR ACADEMIC PROGRESS</p><h1 id="resultsHeading">Exams & results</h1><p class="page-description">Internal assessments, semester grades, and credits earned.</p></div><span class="preview-badge">PREVIEW</span></div>
+        <div class="section-stats"><article class="panel mini-stat"><span>Current CGPA</span><strong>8.42</strong></article><article class="panel mini-stat"><span>Latest SGPA</span><strong>8.60</strong></article><article class="panel mini-stat"><span>Credits earned</span><strong>96</strong></article></div>
+        <article class="panel table-panel"><div class="panel-heading"><div><p class="eyebrow">INTERNAL ASSESSMENT</p><h2>Semester 5 · IA & assignments</h2></div><span class="record-badge">OUT OF 50</span></div><div class="table-scroll"><table><thead><tr><th>Subject</th><th>IA-1</th><th>IA-2</th><th>IA-3</th><th>Assignment / Quiz</th></tr></thead><tbody>
+          <tr><td><strong>Artificial Intelligence</strong><small>21CS54</small></td><td>42</td><td>—</td><td>—</td><td>18 / 20</td></tr><tr><td><strong>Database Management Systems</strong><small>21CS53</small></td><td>39</td><td>—</td><td>—</td><td>17 / 20</td></tr><tr><td><strong>Software Engineering</strong><small>21CS55</small></td><td>44</td><td>—</td><td>—</td><td>19 / 20</td></tr>
+        </tbody></table></div><p class="panel-footnote">Only the first IA is populated in this preview; pending assessments are shown as —.</p></article>
+        <article class="panel table-panel results-history"><div class="panel-heading"><div><p class="eyebrow">SEMESTER END EXAMS</p><h2>Results history</h2></div></div><div class="table-scroll"><table><thead><tr><th>Semester</th><th>Credits earned</th><th>SGPA</th><th>Result</th></tr></thead><tbody><tr><td><strong>Semester 4</strong></td><td>22 / 22</td><td>8.60</td><td><span class="status-pill status-good">Complete</span></td></tr><tr><td><strong>Semester 3</strong></td><td>22 / 22</td><td>8.24</td><td><span class="status-pill status-good">Complete</span></td></tr><tr><td><strong>Semester 2</strong></td><td>22 / 22</td><td>8.31</td><td><span class="status-pill status-good">Complete</span></td></tr></tbody></table></div></article>
+      </section>
+
+      <section id="section-notifications" class="portal-section" aria-labelledby="notificationsHeading" hidden>
+        <div class="page-heading"><div><p class="eyebrow">CAMPUS UPDATES</p><h1 id="notificationsHeading">Notifications</h1><p class="page-description">Important notices and updates from across your college.</p></div><span class="preview-badge">SAMPLE NOTICES</span></div>
+        <div class="notification-filters" role="group" aria-label="Filter notifications"><button type="button" class="filter-chip selected" data-filter="all">All updates</button><button type="button" class="filter-chip" data-filter="Exams">Exam circulars</button><button type="button" class="filter-chip" data-filter="Fees">Fee reminders</button><button type="button" class="filter-chip" data-filter="Events">Events & workshops</button><button type="button" class="filter-chip" data-filter="Placements">Placements</button></div>
+        <div class="notification-list">
+          <article class="panel notification-card" data-category="Exams"><span class="notice-symbol purple">✦</span><div class="notice-content"><div class="notice-meta"><span class="notice-category exams">EXAM CIRCULAR</span><time datetime="2026-12-04">04 Dec 2026</time></div><h2>End-semester examination registration</h2><p>Students are requested to complete the examination registration process before the announced deadline. Please check with the Exam Cell for the official schedule and instructions.</p><div class="notice-footer"><span>Issued by <strong>Examination Cell</strong></span><span class="attachment-link">No attachment</span></div></div></article>
+          <article class="panel notification-card" data-category="Events"><span class="notice-symbol blue">◎</span><div class="notice-content"><div class="notice-meta"><span class="notice-category events">EVENT / WORKSHOP</span><time datetime="2026-12-02">02 Dec 2026</time></div><h2>Placement readiness workshop</h2><p>A workshop covering interview preparation, resume reviews, and aptitude practice is planned for interested students. Contact the Training & Placement office for details.</p><div class="notice-footer"><span>Issued by <strong>Training & Placement</strong></span><span class="attachment-link">No attachment</span></div></div></article>
+          <article class="panel notification-card" data-category="Fees"><span class="notice-symbol amber">₹</span><div class="notice-content"><div class="notice-meta"><span class="notice-category fees">FEE REMINDER</span><time datetime="2026-12-01">01 Dec 2026</time></div><h2>Semester fee payment reminder</h2><p>Please review your fee status through the official college payment portal. Contact the accounts office for payment dates, dues, or assistance.</p><div class="notice-footer"><span>Issued by <strong>Accounts Office</strong></span><span class="attachment-link">No attachment</span></div></div></article>
+          <article class="panel notification-card" data-category="Placements"><span class="notice-symbol green">↗</span><div class="notice-content"><div class="notice-meta"><span class="notice-category placements">PLACEMENT UPDATE</span><time datetime="2026-11-28">28 Nov 2026</time></div><h2>Placement registration profile update</h2><p>Eligible students may review their placement profile and ensure their contact and academic information is up to date before upcoming recruitment activities.</p><div class="notice-footer"><span>Issued by <strong>Placement Office</strong></span><span class="attachment-link">No attachment</span></div></div></article>
+        </div>
+      </section>
+
+      <section id="section-settings" class="portal-section" aria-labelledby="settingsHeading" hidden>
+        <div class="page-heading"><div><p class="eyebrow">MAKE IT YOURS</p><h1 id="settingsHeading">Settings</h1><p class="page-description">Manage your account preferences and get help when you need it.</p></div></div>
+        <div class="settings-grid">
+          <article class="panel settings-panel"><div class="panel-heading"><div><p class="eyebrow">APPEARANCE</p><h2>Preferences</h2></div></div>
+            <div class="setting-row"><div><strong>Dark mode</strong><small>Use the dark appearance for the portal.</small></div><label class="switch"><input id="themeToggle" type="checkbox" aria-label="Enable dark mode"><span class="switch-slider"></span></label></div>
+            <div class="setting-row"><div><strong>Email alerts</strong><small>Receive important updates by email.</small></div><label class="switch"><input id="emailAlertsToggle" type="checkbox" checked aria-label="Enable email alerts"><span class="switch-slider"></span></label></div>
+            <div class="setting-row"><div><strong>SMS alerts</strong><small>Receive urgent updates by SMS.</small></div><label class="switch"><input id="smsAlertsToggle" type="checkbox" aria-label="Enable SMS alerts"><span class="switch-slider"></span></label></div>
+            <div class="setting-row"><div><strong>Language</strong><small>Choose the language used in the portal.</small></div><select id="languageSelect" aria-label="Language preference"><option value="English">English</option><option value="Kannada">Kannada</option></select></div>
+            <p class="settings-note">Preferences are saved in this browser. Notification delivery and translation require service integration.</p>
+          </article>
+          <article class="panel settings-panel security-panel"><div class="panel-heading"><div><p class="eyebrow">ACCOUNT SECURITY</p><h2>Security</h2></div></div><div class="security-item"><span class="security-icon">⌑</span><span><strong>Password</strong><small>Password changes are managed by your account administrator.</small></span><span class="security-state">MANAGED</span></div><div class="security-item"><span class="security-icon">◉</span><span><strong>Active sessions</strong><small>Session management is not available yet.</small></span><span class="security-state">CURRENT</span></div></article>
+          <article class="panel settings-panel support-panel"><div class="panel-heading"><div><p class="eyebrow">WE’RE HERE TO HELP</p><h2>Report an issue</h2></div></div><p class="support-description">For corrections to your profile or academic records, contact your department office or administrator.</p><form id="supportForm"><label for="supportCategory">What do you need help with?</label><select id="supportCategory" required><option value="">Choose a category</option><option>Profile discrepancy</option><option>Attendance discrepancy</option><option>Results discrepancy</option><option>Technical issue</option><option>Other</option></select><label for="supportMessage">Describe the issue</label><textarea id="supportMessage" rows="4" placeholder="Include details that will help us resolve this..." required></textarea><button type="submit" class="btn btn-blue">Prepare support request</button><p id="supportMessageStatus" role="status" class="support-status"></p></form></article>
+        </div>
+      </section>
+    </main>
+  </div>
+
   <script src="js/dashboard.js"></script>
 </body>
 </html>

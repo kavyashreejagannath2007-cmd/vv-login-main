@@ -287,7 +287,7 @@ No output means no mistakes. 🎉 VS Code also shows the same errors as red squi
 
 ## 🧪 Step 7 — Try it out
 
-1. Click **Sign Up**, enter a name, email and password → **Create Account**
+1. Open **Create Account**, enter your name, USN, department, college email, and matching passwords → **Register Account**
 2. You'll be switched to **Login** — log in with the same email and password
 3. You'll see the **Dashboard** with your name. Click **Logout** to go back.
 
@@ -337,7 +337,7 @@ You'll see your user, and the password will look like `$argon2id$v=19$m=65536...
 ### Key ideas to understand
 
 - **API route** — a URL the browser sends data to (`/api/signup`, `/api/login`). The server replies with JSON.
-- **Schema / Model** — `backend/models/User.ts` defines the fields every user has: `name`, `email`, `password`.
+- **Schema / Model** — `backend/models/User.ts` defines login identity, personal and academic profile details, guardian contacts, and a hashed password.
 - **Password hashing** — `Bun.password.hash()` turns `MyPass123` into a scrambled string. On login, `Bun.password.verify()` checks if the typed password matches the hash. Even if someone sees the database, they can't read the passwords.
 - **`unique: true`** on email — two people cannot register with the same email.
 - **Same error for wrong email or wrong password** — "Invalid email or password". This way, attackers can't find out which emails are registered.
@@ -348,7 +348,7 @@ You'll see your user, and the password will look like `$argon2id$v=19$m=65536...
 | Idea | Example | Where |
 |------|---------|-------|
 | **Type annotation** | `function showMessage(text: string, isSuccess: boolean): void` | `frontend/client/login.ts` |
-| **Interface** (the shape of an object) | `interface PublicUser { id: string; name: string; email: string }` | `shared/types.ts` |
+| **Interface** (the shape of an object) | `interface PublicUser { id: string; name: string; usn: string; email: string }` | `shared/types.ts` |
 | **Optional field** | `user?: PublicUser` → may be missing | `shared/types.ts` |
 | **Union type** | `string \| null` → a string *or* null | `frontend/client/dashboard.ts` |
 | **Generics** (a type inside `< >`) | `new Schema<IUser>(...)`, `getEl<HTMLInputElement>("loginEmail")` | `backend/models/User.ts`, `frontend/client/login.ts` |
@@ -387,10 +387,8 @@ You'll see your user, and the password will look like `$argon2id$v=19$m=65536...
 
 ## 🚀 Challenges (try these next!)
 
-1. Add a **"Confirm password"** field to the signup form and check both match.
-2. Show the user's **signup date** (`createdAt`) on the dashboard.
-3. Add a **phone number** field to the User model and the form. *(Hint: add it to `IUser`, the schema, `SignupBody` and `PublicUser`, then let `bun run typecheck` tell you what else needs updating.)*
-4. Use **JWT (JSON Web Tokens)** or **express-session** so the server — not just `localStorage` — knows who is logged in.
-5. Add a **"Show password"** 👁️ toggle button.
+1. Show the user's **signup date** (`createdAt`) on the dashboard.
+2. Add a **phone number** field to the User model and the form. *(Hint: add it to `IUser`, the schema, `SignupBody` and `PublicUser`, then let `bun run typecheck` tell you what else needs updating.)*
+3. Use **JWT (JSON Web Tokens)** or **express-session** so the server — not just `localStorage` — knows who is logged in.
 
 > ℹ️ **Note for learners:** This project keeps the login state in `localStorage` to stay simple. Real apps use sessions or tokens so the server can protect private pages — that's Challenge 4!
