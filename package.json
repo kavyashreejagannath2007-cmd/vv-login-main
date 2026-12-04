@@ -1,0 +1,24 @@
+{
+  "name": "vv-login",
+  "version": "1.0.0",
+  "description": "VV Login - a simple Login & Signup example using Bun, TypeScript, Express and MongoDB Atlas",
+  "type": "module",
+  "main": "backend/server.ts",
+  "scripts": {
+    "start:backend": "bun backend/server.ts",
+    "dev:backend": "bun --watch backend/server.ts",
+    "start:frontend": "bun frontend/server.ts",
+    "dev:frontend": "bun --watch frontend/server.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "express": "^5.3.0",
+    "mongoose": "^9.13.1"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.5",
+    "@types/express": "^5.0.6",
+    "typescript": "^7.0.2"
+  }
+}
