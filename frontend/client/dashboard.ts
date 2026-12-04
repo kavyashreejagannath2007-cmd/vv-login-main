@@ -88,7 +88,6 @@ function celebrateLogin(): void {
 }
 
 function renderUser(): void {
-  document.getElementById("userName")!.textContent = user!.name;
   document.getElementById("userEmail")!.textContent = user!.email;
   document.getElementById("userDept")!.textContent = user!.dept || "Not set";
 }

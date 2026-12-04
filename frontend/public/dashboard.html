@@ -51,11 +51,25 @@
     </div>
   </header>
 
-  <div class="card">
-    <h1>Dashboard</h1>
-    <p class="welcome">Hello, <strong id="userName"></strong> 👋</p>
-    <p>You are logged in as <span id="userEmail"></span></p>
-    <p>Dept: <strong id="userDept"></strong></p>
+  <main class="card dashboard-card">
+    <header class="dashboard-title">
+      <p class="dashboard-kicker">VV ACCOUNT</p>
+      <h1>Dashboard</h1>
+      <p class="dashboard-subtitle">Your account, all in one place.</p>
+    </header>
+    <p class="welcome">Welcome back to <strong>VVIET</strong></p>
+    <section class="account-details" aria-label="Your account details">
+      <div class="account-detail">
+        <div>
+          <span>Email address</span>
+          <p id="userEmail"></p>
+        </div>
+        <div>
+          <span>Department</span>
+          <p id="userDept"></p>
+        </div>
+      </div>
+    </section>
     <form id="editProfileForm" class="hidden">
       <label for="profileName">Full Name</label>
       <input id="profileName" type="text" autocomplete="name" required />
@@ -74,7 +88,7 @@
       <button type="button" id="cancelDeleteBtn" class="btn btn-secondary">Cancel</button>
       <p id="deleteMessage" role="status"></p>
     </form>
-  </div>
+  </main>
 
   <!-- The frontend server builds this from frontend/client/dashboard.ts -->
   <script src="js/dashboard.js"></script>

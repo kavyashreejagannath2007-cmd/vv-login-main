@@ -8,45 +8,65 @@
 </head>
 <body class="login-page">
   <div class="card">
-    <h1>VV Login</h1>
+    <section class="login-art" aria-label="Space illustration">
+      <div class="space-scene" aria-hidden="true">
+        <span class="planet planet-large"></span>
+        <span class="planet planet-small"></span>
+        <span class="star star-one"></span>
+        <span class="star star-two"></span>
+        <span class="star star-three"></span>
+      </div>
+      <div class="art-caption">
+        <span>Sign in to your</span>
+        <strong>adventure!</strong>
+      </div>
+    </section>
 
-    <!-- Tabs to switch between Login and Signup -->
-    <div class="tabs">
-      <button id="loginTab" class="tab active">Login</button>
-      <button id="signupTab" class="tab">Sign Up</button>
-    </div>
+    <section class="login-content">
+      <h1 id="formTitle">Sign in</h1>
 
-    <!-- ========== LOGIN FORM ========== -->
-    <form id="loginForm">
-      <label>Email</label>
-      <input type="email" id="loginEmail" placeholder="you@example.com" required />
+      <form id="loginForm">
+        <label class="sr-only" for="loginEmail">Email address</label>
+        <div class="input-wrap">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2"></rect><path d="m4.5 7 7.5 5.5L19.5 7"></path></svg>
+          <input type="email" id="loginEmail" placeholder="Email address" autocomplete="email" required />
+        </div>
 
-      <label>Password</label>
-      <input type="password" id="loginPassword" placeholder="Your password" required />
+        <label class="sr-only" for="loginPassword">Password</label>
+        <div class="input-wrap">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg>
+          <input type="password" id="loginPassword" placeholder="Password" autocomplete="current-password" required />
+        </div>
 
-      <button type="submit" class="btn btn-blue">Login</button>
-    </form>
+        <button type="submit" class="btn">Sign in</button>
+      </form>
 
-    <!-- ========== SIGNUP FORM (hidden at first) ========== -->
-    <form id="signupForm" class="hidden">
-      <label>Full Name</label>
-      <input type="text" id="signupName" placeholder="Your name" required />
+      <form id="signupForm" class="hidden">
+        <label for="signupName">Full name</label>
+        <input type="text" id="signupName" placeholder="Your name" autocomplete="name" required />
 
-      <label>Email</label>
-      <input type="email" id="signupEmail" placeholder="you@example.com" required />
+        <label for="signupEmail">Email address</label>
+        <input type="email" id="signupEmail" placeholder="you@example.com" autocomplete="email" required />
 
-      
-      <label>dept</label>
-      <input type="text" id="signupDept" placeholder="e.g. CSE" />
+        <label for="signupDept">Department</label>
+        <input type="text" id="signupDept" placeholder="e.g. CSE" required />
 
-      <label>Password</label>
-      <input type="password" id="signupPassword" placeholder="At least 6 characters" minlength="6" required />
+        <label for="signupPassword">Password</label>
+        <input type="password" id="signupPassword" placeholder="At least 6 characters" minlength="6" autocomplete="new-password" required />
 
-      <button type="submit" class="btn">Create Account</button>
-    </form>
+        <button type="submit" class="btn">Create account</button>
+      </form>
 
-    <!-- Success / error messages appear here -->
-    <p id="message"></p>
+      <div class="auth-divider"><span>Secure account access</span></div>
+      <p class="security-note">Your password is encrypted and kept private.</p>
+
+      <div class="tabs">
+        <span id="authPrompt">Don't have an account?</span>
+        <button id="loginTab" class="tab hidden" type="button">Sign in</button>
+        <button id="signupTab" class="tab" type="button">Sign up</button>
+      </div>
+      <p id="message" role="status" aria-live="polite"></p>
+    </section>
   </div>
 
   <!-- The frontend server builds this from frontend/client/login.ts -->

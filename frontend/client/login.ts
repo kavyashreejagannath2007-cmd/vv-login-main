@@ -24,6 +24,8 @@ const signupTab = getEl<HTMLButtonElement>("signupTab");
 const loginForm = getEl<HTMLFormElement>("loginForm");
 const signupForm = getEl<HTMLFormElement>("signupForm");
 const message = getEl<HTMLParagraphElement>("message");
+const authPrompt = getEl<HTMLSpanElement>("authPrompt");
+const formTitle = getEl<HTMLHeadingElement>("formTitle");
 
 // ---------- Show a message (green = success, red = error) ----------
 function showMessage(text: string, isSuccess: boolean): void {
@@ -35,16 +37,20 @@ function showMessage(text: string, isSuccess: boolean): void {
 function showLogin(): void {
   loginForm.classList.remove("hidden");
   signupForm.classList.add("hidden");
-  loginTab.classList.add("active");
-  signupTab.classList.remove("active");
+  loginTab.classList.add("hidden");
+  signupTab.classList.remove("hidden");
+  authPrompt.textContent = "Don't have an account?";
+  formTitle.textContent = "Sign in";
   message.textContent = "";
 }
 
 function showSignup(): void {
   signupForm.classList.remove("hidden");
   loginForm.classList.add("hidden");
-  signupTab.classList.add("active");
-  loginTab.classList.remove("active");
+  signupTab.classList.add("hidden");
+  loginTab.classList.remove("hidden");
+  authPrompt.textContent = "Already have an account?";
+  formTitle.textContent = "Create account";
   message.textContent = "";
 }
 
