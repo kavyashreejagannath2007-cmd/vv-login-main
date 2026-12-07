@@ -20,7 +20,7 @@ import type {
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
 const FRONTEND_PORT = Number(process.env.FRONTEND_PORT) || 5173;
-const FRONTEND_ORIGIN = process.env.FRONTEND_ORIGIN || `http://localhost:${FRONTEND_PORT}`;
+const FRONTEND_ORIGIN = process.env.FRONTEND_ORIGIN || `http://kavyashreegj.duckdns.org:${FRONTEND_PORT}`;
 
 function toPublicUser(user: IUser & { _id: { toString(): string } }): PublicUser {
   return {

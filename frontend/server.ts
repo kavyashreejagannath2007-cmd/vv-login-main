@@ -53,4 +53,4 @@ Bun.serve({
   },
 });
 
-console.log(`🚀 Frontend is running at http://localhost:${PORT}`);
+console.log(`🚀 Frontend is running at http://kavyashreegj.duckdns.org:${PORT}`);
